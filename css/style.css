@@ -1,0 +1,465 @@
+/* =========================================================
+   SISTEM PAKAR CABAI — style.css
+   ========================================================= */
+
+:root {
+  --hijau: #2f6b3f;
+  --hijau-tua: #1e4b2b;
+  --hijau-muda: #e6f0e7;
+  --krem: #f8f4e8;
+  --putih: #ffffff;
+  --teks: #1f2a22;
+  --teks-lembut: #526057;
+  --garis: #d8dfd5;
+  --kuning-lembut: #fff4d6;
+}
+
+* {
+  box-sizing: border-box;
+}
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 18px;
+  line-height: 1.65;
+  color: var(--teks);
+  background: var(--krem);
+}
+
+h1,
+h2,
+h3,
+h4 {
+  line-height: 1.25;
+  margin-top: 0;
+  color: var(--hijau-tua);
+}
+h1 {
+  font-size: clamp(1.75rem, 4vw, 2.7rem);
+}
+h2 {
+  font-size: clamp(1.45rem, 3vw, 2rem);
+}
+h3 {
+  font-size: 1.25rem;
+}
+p {
+  margin-top: 0;
+}
+
+main {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 34px 18px 70px;
+}
+.section {
+  display: none;
+}
+.section.active {
+  display: block;
+}
+.section-heading {
+  margin-top: 42px;
+  margin-bottom: 18px;
+}
+.mt-14 {
+  margin-top: 14px;
+  margin-bottom: 0;
+}
+
+/* Header & Navigasi */
+header {
+  background: var(--putih);
+  border-bottom: 2px solid var(--hijau-muda);
+  position: sticky;
+  top: 0;
+  z-index: 20;
+}
+.nav-inner {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 12px 18px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+.brand {
+  font-weight: 800;
+  color: var(--hijau-tua);
+  font-size: 1.05rem;
+  letter-spacing: 0.2px;
+}
+nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.nav-btn {
+  border: 1px solid var(--garis);
+  background: var(--putih);
+  color: var(--hijau-tua);
+  padding: 9px 13px;
+  border-radius: 999px;
+  font-size: 0.96rem;
+  font-weight: 700;
+  cursor: pointer;
+  font-family: inherit;
+}
+.nav-btn:hover {
+  background: var(--hijau-muda);
+}
+.nav-btn.active {
+  background: var(--hijau);
+  color: var(--putih);
+  border-color: var(--hijau);
+}
+
+/* Beranda */
+.hero {
+  background: var(--putih);
+  border: 1px solid var(--garis);
+  border-radius: 24px;
+  padding: clamp(22px, 4vw, 46px);
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  gap: 30px;
+  align-items: center;
+  box-shadow: 0 10px 30px rgba(30, 75, 43, 0.07);
+}
+.hero p {
+  color: var(--teks-lembut);
+  font-size: 1.08rem;
+}
+
+.steps {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+  margin-top: 28px;
+}
+.step-box {
+  background: var(--putih);
+  border: 1px solid var(--garis);
+  border-radius: 18px;
+  padding: 22px;
+}
+.step-number {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: var(--hijau);
+  color: var(--putih);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 800;
+  font-size: 1.25rem;
+  margin-bottom: 12px;
+}
+
+/* Tombol */
+.btn {
+  display: inline-block;
+  border: none;
+  border-radius: 12px;
+  padding: 13px 22px;
+  font-size: 1.02rem;
+  font-weight: 800;
+  font-family: inherit;
+  cursor: pointer;
+  text-align: center;
+}
+.btn.primary {
+  background: var(--hijau);
+  color: var(--putih);
+}
+.btn.primary:hover {
+  background: var(--hijau-tua);
+}
+.btn.secondary {
+  background: var(--putih);
+  color: var(--hijau-tua);
+  border: 2px solid var(--hijau);
+}
+.btn.secondary:hover {
+  background: var(--hijau-muda);
+}
+.btn.big {
+  font-size: 1.15rem;
+  padding: 16px 28px;
+  margin-top: 8px;
+}
+
+/* Panel & Kartu */
+.panel {
+  background: var(--putih);
+  border: 1px solid var(--garis);
+  border-radius: 22px;
+  padding: clamp(20px, 4vw, 34px);
+  box-shadow: 0 8px 24px rgba(30, 75, 43, 0.06);
+}
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 20px;
+}
+.card {
+  background: var(--putih);
+  border: 1px solid var(--garis);
+  border-radius: 20px;
+  padding: 18px;
+  box-shadow: 0 6px 20px rgba(30, 75, 43, 0.05);
+}
+.card p {
+  margin-bottom: 10px;
+}
+.disease-number {
+  display: inline-block;
+  background: var(--hijau-muda);
+  color: var(--hijau-tua);
+  font-weight: 800;
+  padding: 4px 10px;
+  border-radius: 999px;
+  margin-bottom: 12px;
+  font-size: 0.9rem;
+}
+
+/* Diagnosa */
+.symptom-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+  margin: 20px 0 24px;
+}
+.symptom-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  background: var(--krem);
+  border: 1px solid var(--garis);
+  border-radius: 14px;
+  padding: 14px;
+  cursor: pointer;
+  font-size: 1rem;
+}
+.symptom-item:hover {
+  background: var(--hijau-muda);
+}
+.symptom-item input[type="checkbox"] {
+  width: 22px;
+  height: 22px;
+  margin-top: 2px;
+  accent-color: var(--hijau);
+  flex-shrink: 0;
+  cursor: pointer;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 22px;
+}
+.disclaimer {
+  background: var(--kuning-lembut);
+  border-left: 6px solid #c49a2c;
+  border-radius: 12px;
+  padding: 14px 16px;
+  color: #4e421d;
+  font-size: 0.98rem;
+  margin-top: 18px;
+}
+.notice {
+  background: var(--hijau-muda);
+  border: 1px solid var(--garis);
+  border-radius: 14px;
+  padding: 16px;
+  margin-top: 16px;
+}
+
+/* Hasil */
+.result-card {
+  background: var(--putih);
+  border: 2px solid var(--hijau-muda);
+  border-radius: 18px;
+  padding: 20px;
+  margin-bottom: 16px;
+}
+.result-card h3 {
+  margin-bottom: 10px;
+}
+.badge {
+  display: inline-block;
+  background: var(--hijau);
+  color: var(--putih);
+  border-radius: 999px;
+  padding: 5px 12px;
+  font-size: 0.85rem;
+  font-weight: 800;
+  margin-bottom: 12px;
+}
+.result-list {
+  margin: 8px 0 0;
+  padding-left: 24px;
+}
+.result-list li {
+  margin-bottom: 4px;
+}
+
+/* Cara Kerja */
+.flow {
+  display: flex;
+  align-items: stretch;
+  justify-content: center;
+  gap: 12px;
+  margin: 26px 0;
+  flex-wrap: wrap;
+}
+.flow-box {
+  flex: 1 1 220px;
+  background: var(--putih);
+  border: 2px solid var(--hijau);
+  border-radius: 16px;
+  padding: 20px;
+  text-align: center;
+  font-weight: 800;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 105px;
+}
+.flow-arrow {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.8rem;
+  font-weight: 800;
+  color: var(--hijau);
+  padding: 0 4px;
+}
+
+/* Tentang */
+.about-block {
+  background: var(--putih);
+  border: 1px solid var(--garis);
+  border-radius: 18px;
+  padding: 22px;
+  margin-bottom: 18px;
+}
+.about-block ul,
+.about-block ol {
+  padding-left: 24px;
+  margin-bottom: 0;
+}
+.about-block li {
+  margin-bottom: 6px;
+}
+.ref-link {
+  color: var(--hijau-tua);
+  word-break: break-word;
+}
+
+/* Footer */
+footer {
+  background: var(--hijau-tua);
+  color: var(--putih);
+  padding: 22px 18px;
+  margin-top: 30px;
+}
+.footer-inner {
+  max-width: 1180px;
+  margin: 0 auto;
+  text-align: center;
+  font-weight: 700;
+}
+
+/* RESPONSIVE */
+@media (max-width: 850px) {
+  .hero {
+    grid-template-columns: 1fr;
+  }
+  .steps {
+    grid-template-columns: 1fr;
+  }
+  .symptom-grid {
+    grid-template-columns: 1fr;
+  }
+  .flow {
+    flex-direction: column;
+  }
+  .flow-arrow {
+    transform: rotate(90deg);
+    min-height: 24px;
+  }
+}
+@media (max-width: 520px) {
+  body {
+    font-size: 17px;
+  }
+  .nav-inner {
+    align-items: flex-start;
+  }
+  nav {
+    width: 100%;
+  }
+  .nav-btn {
+    flex: 1 1 auto;
+  }
+  .btn {
+    width: 100%;
+  }
+}
+
+/* --- STYLING GAMBAR ASLI --- */
+.hero-img {
+  width: 100%;
+  height: 100%;
+  max-height: 350px;
+  object-fit: cover;
+  border-radius: 18px;
+  display: block;
+}
+
+.img-penyakit {
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+  border-radius: 12px;
+  margin-bottom: 16px;
+  display: block;
+}
+
+/* --- FUZZY PROGRESS BAR --- */
+.badge-secondary {
+  background: #6c757d;
+}
+.fuzzy-score-container {
+  margin: 15px 0 20px 0;
+  background: #f8f9fa;
+  padding: 15px;
+  border-radius: 8px;
+  border: 1px solid #e9ecef;
+}
+.fuzzy-score-text {
+  margin-bottom: 8px;
+  font-size: 1.1rem;
+}
+.fuzzy-progress-bg {
+  width: 100%;
+  height: 20px;
+  background-color: #e0e0e0;
+  border-radius: 10px;
+  overflow: hidden;
+}
+.fuzzy-progress-fill {
+  height: 100%;
+  background-color: var(--hijau);
+  border-radius: 10px;
+  transition: width 1s ease-in-out;
+}

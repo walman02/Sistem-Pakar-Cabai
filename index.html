@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sistem Pakar Cabai — Diagnosa Penyakit Tanaman Cabai</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+  <header>
+    <div class="nav-inner">
+      <div class="brand">Sistem Pakar Cabai</div>
+      <nav aria-label="Navigasi utama">
+        <button class="nav-btn active" data-page="beranda" type="button">Beranda</button>
+        <button class="nav-btn" data-page="diagnosa" type="button">Diagnosa</button>
+        <button class="nav-btn" data-page="penyakit" type="button">Daftar Penyakit</button>
+        <button class="nav-btn" data-page="cara-kerja" type="button">Cara Kerja</button>
+        <button class="nav-btn" data-page="tentang" type="button">Tentang</button>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- BERANDA -->
+    <section id="page-beranda" class="section active">
+      <div class="hero">
+        <div>
+          <h1>Sistem Pakar Diagnosa Hama dan Penyakit pada Tanaman Cabai Menggunakan Metode Logika Fuzzy</h1>
+          <p>Pilih gejala yang terlihat pada tanaman cabai Anda, sistem akan menampilkan kemungkinan penyakit dan saran
+            penanganan awal.</p>
+          <button class="btn primary big" type="button" data-goto="diagnosa">Mulai Diagnosa</button>
+        </div>
+        <img src="assets/images/cabai.jpg" alt="Tanaman cabai sehat dan sakit" class="hero-img">
+      </div>
+
+      <div class="steps">
+        <div class="step-box">
+          <div class="step-number">1</div>
+          <h3>Pilih Gejala</h3>
+          <p>Centang gejala yang benar-benar terlihat pada tanaman cabai.</p>
+        </div>
+        <div class="step-box">
+          <div class="step-number">2</div>
+          <h3>Sistem Mencocokkan Aturan</h3>
+          <p>Sistem menelusuri aturan IF-THEN dan menghitung derajat kecocokan.</p>
+        </div>
+        <div class="step-box">
+          <div class="step-number">3</div>
+          <h3>Lihat Hasil Diagnosa dan Saran</h3>
+          <p>Hasil menampilkan persentase kemungkinan penyakit dan saran awal.</p>
+        </div>
+      </div>
+
+      <h2 class="section-heading">6 Penyakit yang Didiagnosa</h2>
+      <div id="home-disease-grid" class="grid"></div>
+    </section>
+
+    <!-- DIAGNOSA -->
+    <section id="page-diagnosa" class="section">
+      <div class="panel">
+        <h2>Diagnosa Tanaman Cabai</h2>
+        <p>Centang gejala yang terlihat pada tanaman cabai Anda. Sistem akan mencocokkan gejala tersebut dan menghitung
+          persentase kemungkinan penyakit menggunakan Logika Fuzzy.</p>
+
+        <div id="symptom-list" class="symptom-grid"></div>
+
+        <div class="actions">
+          <button class="btn primary" type="button" data-action="diagnose">Lihat Hasil Diagnosa</button>
+          <button class="btn secondary" type="button" data-action="reset">Bersihkan Pilihan</button>
+        </div>
+
+        <p class="disclaimer">Output sistem berupa persentase kemungkinan penyakit dan saran penanganan awal, bukan
+          resep dosis pestisida secara rinci.</p>
+        <p class="disclaimer">Sistem tidak memodelkan tingkat keparahan serangan (Ringan/Sedang/Berat). Pengguna hanya
+          memilih gejala yang terlihat (Crisp Set).</p>
+
+        <div id="hasil-diagnosa" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <!-- DAFTAR PENYAKIT -->
+    <section id="page-penyakit" class="section">
+      <h2>Daftar Penyakit pada Tanaman Cabai</h2>
+      <p>Berikut 6 penyakit utama yang digunakan dalam sistem ini beserta penyebab, gejala kunci, dan saran penanganan
+        awal.</p>
+      <div id="disease-page-grid" class="grid"></div>
+    </section>
+
+    <!-- CARA KERJA -->
+    <section id="page-cara-kerja" class="section">
+      <div class="panel">
+        <h2>Cara Kerja Sistem (Metode Logika Fuzzy)</h2>
+        <p>Sistem ini menggunakan metode <strong>Logika Fuzzy (Fuzzy Inference System)</strong> untuk menangani
+          ketidakpastian gejala dan memberikan hasil yang lebih akurat berupa persentase.</p>
+
+        <h3>Tahapan Logika Fuzzy:</h3>
+        <ol>
+          <li><strong>Fuzzifikasi:</strong> Pengguna memasukkan gejala (G01-G15). Karena sesuai batasan masalah tidak
+            ada tingkat keparahan, input diubah menjadi himpunan tegas (Crisp Set): <strong>1 (Ya/Ada Gejala)</strong>
+            dan <strong>0 (Tidak/ Tidak Ada Gejala)</strong>.</li>
+          <li><strong>Inferensi (Aturan IF-THEN):</strong> Sistem menghitung derajat kecocokan menggunakan aturan.
+            Contoh: Jika penyakit memiliki 3 gejala kunci dan pengguna memilih 2 gejala, maka derajat kecocokannya
+            adalah 2/3.</li>
+          <li><strong>Defuzzifikasi:</strong> Derajat kecocokan tersebut diubah menjadi nilai tegas (Crisp Output)
+            berupa <strong>Persentase Kemungkinan (0-100%)</strong>.</li>
+        </ol>
+
+        <div class="flow">
+          <div class="flow-box">Input Gejala (Crisp: 0 / 1)</div>
+          <div class="flow-arrow">&gt;</div>
+          <div class="flow-box">Inferensi Rule Fuzzy (IF-THEN)</div>
+          <div class="flow-arrow">&gt;</div>
+          <div class="flow-box">Defuzzifikasi (Persentase %)</div>
+        </div>
+
+        <h3>Contoh Perhitungan:</h3>
+        <p>Penyakit Antraknosa memiliki 3 gejala kunci (G01, G02, G03). Jika pengguna mencentang G01 dan G02 (2 gejala),
+          maka Defuzzifikasi menghasilkan: (2/3) x 100% = <strong>66% Kemungkinan Antraknosa</strong>.</p>
+      </div>
+    </section>
+
+    <!-- TENTANG -->
+    <section id="page-tentang" class="section">
+      <h2>Tentang Proyek</h2>
+      <div class="about-block">
+        <h3>Informasi Mata Kuliah</h3>
+        <p><strong>Mata Kuliah:</strong> Kecerdasan Buatan</p>
+        <p><strong>Dosen Pengampu:</strong> Kecitaan Harefa, S.Kom., M.Kom. (0421049102)</p>
+      </div>
+      <div class="about-block">
+        <h3>Disusun Oleh</h3>
+        <ul>
+          <li>Jandri Hartat Gea : 241011402295</li>
+          <li>Walman Pangaribuan : 241011400094</li>
+          <li>Gregorius Gilbert Ieli Sarjana : 241011402382</li>
+          <li>Tumpal Sinaga : 241011400087</li>
+        </ul>
+        <p class="mt-14">Program Studi Teknik Informatika, Fakultas Ilmu Komputer, Universitas Pamulang, Tahun 2026</p>
+      </div>
+      <div class="about-block">
+        <h3>Batasan Sistem</h3>
+        <ul>
+          <li>Sistem hanya melakukan diagnosis awal, bukan pengganti diagnosis ahli atau pakar.</li>
+          <li>Penyakit yang dicakup terbatas pada 6 penyakit utama.</li>
+          <li>Gejala terbatas pada G01-G15.</li>
+          <li>Output sistem berupa persentase kemungkinan dan saran awal, bukan resep dosis pestisida secara rinci.</li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-inner">
+      Sistem ini hanya untuk diagnosis awal, bukan pengganti diagnosis ahli/pakar.
+    </div>
+  </footer>
+
+  <script src="js/inference.js"></script>
+  <script src="js/app.js"></script>
+</body>
+
+</html>
